@@ -1,0 +1,14 @@
+services:
+  hangfirelab-sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: hangfirelab-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "HangfireLab_123"
+    ports:
+      - "1436:1433"
+    volumes:
+      - hangfirelab_sql_data:/var/opt/mssql
+
+volumes:
+  hangfirelab_sql_data:
